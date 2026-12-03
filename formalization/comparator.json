@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Wow422a.not_conjecture422a",
+    "Wow422a.not_conjecture2_3",
+    "Wow422a.not_conjecture2_4",
+    "Wow422a.fanoGraph_connected",
+    "Wow422a.fanoGraph_card_vertices",
+    "Wow422a.fanoGraph_edgeSet_ncard",
+    "Wow422a.maxDeg_fanoGraph",
+    "Wow422a.maxDegreeVertices_fanoGraph",
+    "Wow422a.maxDegreeVertices_ncard",
+    "Wow422a.maxDegreeVertices_isIndepSet",
+    "Wow422a.induce_maxDegreeVertices_edgeSet_ncard",
+    "Wow422a.indepNum_outside_maxDegreeVertices",
+    "Wow422a.isIndependentDominating_witness",
+    "Wow422a.indepDominationNumber_fanoGraph",
+    "Wow422a.exists_isIndependentDominating_card_eq",
+    "Wow422a.indepDominationNumber_le_card"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

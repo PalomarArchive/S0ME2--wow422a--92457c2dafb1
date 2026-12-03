@@ -1,0 +1,55 @@
+version: v0.4
+project:
+  name: "Written on the Wall II #422a"
+  description: >-
+    An explicit connected 63-vertex graph built from the Fano plane that refutes
+    Written on the Wall II Conjecture 422a and Conjectures 2.3 and 2.4 of
+    DeLaViña, Pepper and Waller on the independent-domination number and the
+    vertices of maximum degree.
+  authors: [Akmal Bakhodirov]
+  responsible_maintainers: [Akmal Bakhodirov]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C69", "05C35"]
+sources:
+  - title: Written on the Wall II, Conjecture 422a
+    type: web discussion
+    location: https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json
+    relationship: disproves
+    note: "Entry 422a, announced 2010-12-08; status open when checked."
+  - title: Graffiti.pc on the independent-domination number of a graph
+    type: paper
+    location: https://www.uhd.edu/documents/academics/sciences/dpw-cn2011.pdf
+    relationship: disproves
+    note: "E. DeLaViña, R. Pepper, B. Waller, Congressus Numerantium 209 (2011), 17–25. Conjectures 2.3 and 2.4."
+  - title: Counterexamples to three conjectures on independent domination
+    type: paper
+    location: paper/wow422a.pdf
+    relationship: formalizes
+    note: Companion manuscript with the informal proof and the infinite family.
+status:
+  scope: >-
+    One explicit graph on Fin 63. The infinite family G_k (k >= 4) is proved
+    in the manuscript and checked computationally for k = 4, 5, 6.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      framework: GitHub Copilot
+      tool_setup: Lean and Lake, shell, and Python
+  notes: >-
+    Generative AI assisted with the discovery of the counterexample,
+    mathematical reasoning, formal verification, and manuscript preparation.
+fidelity:
+  divergences: >-
+    The independent-domination number is a custom definition (minimum
+    cardinality of an independent dominating set); its attainment and minimality
+    are proved as Comparator declarations. Conjecture 422a uses natural-number
+    floor division; Conjecture 2.3 is stated over the rationals. The universal
+    statements quantify over finite vertex types in Type.
+review:
+  status: "No human review documented"
+  notes: "Statements were compared with the catalogue entry and the 2011 paper during agent-assisted preparation."

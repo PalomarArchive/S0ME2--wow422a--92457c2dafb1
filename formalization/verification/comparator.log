@@ -1,0 +1,38 @@
+Resolving dependencies
+Building Challenge
+⚠ [1201/1202] Replayed Challenge
+warning: Challenge.lean:93:8: declaration uses `sorry`
+warning: Challenge.lean:99:8: declaration uses `sorry`
+warning: Challenge.lean:104:8: declaration uses `sorry`
+warning: Challenge.lean:107:8: declaration uses `sorry`
+warning: Challenge.lean:110:8: declaration uses `sorry`
+warning: Challenge.lean:113:8: declaration uses `sorry`
+warning: Challenge.lean:117:8: declaration uses `sorry`
+warning: Challenge.lean:120:8: declaration uses `sorry`
+warning: Challenge.lean:123:8: declaration uses `sorry`
+warning: Challenge.lean:127:8: declaration uses `sorry`
+warning: Challenge.lean:132:8: declaration uses `sorry`
+warning: Challenge.lean:137:8: declaration uses `sorry`
+warning: Challenge.lean:142:8: declaration uses `sorry`
+warning: Challenge.lean:148:8: declaration uses `sorry`
+warning: Challenge.lean:156:8: declaration uses `sorry`
+warning: Challenge.lean:164:8: declaration uses `sorry`
+Build completed successfully (1202 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Wow422a.not_conjecture422a, Wow422a.not_conjecture2_3, Wow422a.not_conjecture2_4, Wow422a.fanoGraph_connected, Wow422a.fanoGraph_card_vertices, Wow422a.fanoGraph_edgeSet_ncard, Wow422a.maxDeg_fanoGraph, Wow422a.maxDegreeVertices_fanoGraph, Wow422a.maxDegreeVertices_ncard, Wow422a.maxDegreeVertices_isIndepSet, Wow422a.induce_maxDegreeVertices_edgeSet_ncard, Wow422a.indepNum_outside_maxDegreeVertices, Wow422a.isIndependentDominating_witness, Wow422a.indepDominationNumber_fanoGraph, Wow422a.exists_isIndependentDominating_card_eq, Wow422a.indepDominationNumber_le_card, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (1235 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Wow422a.not_conjecture422a, Wow422a.not_conjecture2_3, Wow422a.not_conjecture2_4, Wow422a.fanoGraph_connected, Wow422a.fanoGraph_card_vertices, Wow422a.fanoGraph_edgeSet_ncard, Wow422a.maxDeg_fanoGraph, Wow422a.maxDegreeVertices_fanoGraph, Wow422a.maxDegreeVertices_ncard, Wow422a.maxDegreeVertices_isIndepSet, Wow422a.induce_maxDegreeVertices_edgeSet_ncard, Wow422a.indepNum_outside_maxDegreeVertices, Wow422a.isIndependentDominating_witness, Wow422a.indepDominationNumber_fanoGraph, Wow422a.exists_isIndependentDominating_card_eq, Wow422a.indepDominationNumber_le_card, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 9095 declarations (--verified)
+con-ron kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+
+real	0m33.234s
+user	0m1.832s
+sys	0m0.323s

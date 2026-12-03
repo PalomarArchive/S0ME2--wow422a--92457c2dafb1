@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+
+\title{Counterexamples to three conjectures on\protect\\ independent domination}
+\author{Akmal Bakhodirov\thanks{Affiliation and contact [placeholder].}}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\noindent\textbf{Abstract.}
+How few vertices can we select in a network so that no two are directly
+connected and every unselected vertex has a connection to the selection?
+We construct a 63-vertex network for which three conjectures predict that
+two vertices are enough. The network requires exactly three. The same design
+gives infinitely many counterexamples. The proof for the 63-vertex network
+was formally verified in Lean~4.
+
+\section{The problem and the conjectures}
+
+A graph is a network of points, called \emph{vertices}, joined by connections,
+called \emph{edges}. We consider finite graphs with no loops and at most one
+edge between any two vertices. The \emph{degree} of a vertex is the number of
+edges at that vertex.
+
+A selection is \emph{independent} if no two selected vertices are directly
+connected. It is \emph{dominating} if every unselected vertex is directly
+connected to at least one selected vertex. For example, in a row of three
+vertices joined in order, the middle vertex alone satisfies both conditions.
+So do the two end vertices. Independent domination asks for the smallest
+selection satisfying both conditions. Its size is the \emph{independent
+domination number}, written $i(G)$ for a graph $G$.
+
+The three conjectures ask how much we can tell about this minimum by looking
+at the vertices with the most connections. Set those vertices aside and ask
+how large an independent selection can be in the remaining graph. The
+conjectures use that size to bound the number needed to dominate the whole
+graph, even though some of the vertices to be covered were set aside.
+
+Write $M$ for the set of all vertices of maximum degree. The largest size of
+an independent set after removing $M$ is the remaining graph's
+\emph{independence number}. We call it $a$. Let $e$ count the edges within $M$.
+A graph is \emph{connected} if any vertex can be reached from any other by
+following edges. The three proposed upper bounds are as follows.
+
+\begin{description}
+\item[Written on the Wall II, 422a \cite{WOWII}.]
+If $G$ is connected and has more than three vertices, then
+$i(G)\le a+2\lfloor e/3\rfloor$. The floor symbols $\lfloor\phantom{e}\rfloor$ mean rounding down.
+\item[DeLaVi\~na, Pepper and Waller, 2.3 \cite{DPW2011}.]
+For every graph, $i(G)\le a+\tfrac23 e$.
+\item[DeLaVi\~na, Pepper and Waller, 2.4 \cite{DPW2011}.]
+If $M$ is independent, then $i(G)\le a$.
+\end{description}
+
+When $M$ is independent, there are no edges within it, so the two correction
+terms are zero. On a connected graph with more than three vertices and
+independent $M$, all three conjectures give the same bound.
+
+\newpage
+\section{Building the 63-vertex graph}
+
+Start with seven vertices labeled 0 through 6. We call these vertices the
+\emph{points}. No two points are connected. Add two groups of 28 vertices.
+Within each group, every pair is connected. Such a group is called a
+\emph{clique}. There are no edges directly between the two cliques.
+
+The edges from the cliques to the points are determined by seven triples.
+These triples are the lines of the \emph{Fano plane}. Figure~\ref{fig:construction}
+lists them all. Each point belongs to three triples, and any two different
+triples share exactly one point. Both facts can be checked from the list.
+For the second, the three pairs in each triple together list all 21 pairs
+of points exactly once, so different triples cannot share two points.
+For any fixed triple, each of its three points belongs to two other triples.
+These six other triples are distinct, so every other triple meets it.
+
+Give each clique four vertices labeled with each triple, for a total of
+$7\cdot4=28$ vertices per clique. A clique vertex connects to the four points
+outside its triple. For example, a vertex labeled $\{0,1,3\}$ connects to points
+2, 4, 5 and 6.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[
+  group/.style={draw, rounded corners=2pt, align=center, inner sep=6pt,
+    minimum width=4cm, fill=black!4},
+  every node/.style={font=\small}
+]
+\node[group] (points) at (0,2) {Seven points\\No edges within this group};
+\node[group] (left) at (-3.5,0) {First clique\\28 vertices};
+\node[group] (right) at (3.5,0) {Second clique\\28 vertices};
+\draw (points.south west) -- (left.north)
+ node[midway,above left,inner sep=2pt] {Triple rule};
+\draw (points.south east) -- (right.north)
+ node[midway,above right,inner sep=2pt] {Triple rule};
+\node[align=center] at (0,0) {No edges\\between cliques};
+\end{tikzpicture}
+
+\medskip
+\begin{tabular}{@{}l@{\qquad}ccccccc@{}}
+\textbf{Triple on a clique vertex} & \multicolumn{7}{c}{\textbf{Point}} \\
+ & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+\hline
+$\{0,1,3\}$ & $\circ$ & $\boxed{\circ}$ & $\bullet$ & $\circ$ & $\bullet$ & $\bullet$ & $\bullet$ \\
+$\{1,2,4\}$ & $\bullet$ & $\boxed{\circ}$ & $\circ$ & $\bullet$ & $\circ$ & $\bullet$ & $\bullet$ \\
+$\{2,3,5\}$ & $\bullet$ & $\bullet$ & $\circ$ & $\circ$ & $\bullet$ & $\circ$ & $\bullet$ \\
+$\{3,4,6\}$ & $\bullet$ & $\bullet$ & $\bullet$ & $\circ$ & $\circ$ & $\bullet$ & $\circ$ \\
+$\{0,4,5\}$ & $\circ$ & $\bullet$ & $\bullet$ & $\bullet$ & $\circ$ & $\circ$ & $\bullet$ \\
+$\{1,5,6\}$ & $\bullet$ & $\circ$ & $\bullet$ & $\bullet$ & $\bullet$ & $\circ$ & $\circ$ \\
+$\{0,2,6\}$ & $\circ$ & $\bullet$ & $\circ$ & $\bullet$ & $\bullet$ & $\bullet$ & $\circ$
+\end{tabular}
+
+\caption{The three groups and the rule connecting them. A filled circle means
+that a vertex with that triple connects to the point above it. An open circle
+means the point is left uncovered by that vertex. The boxed circles show that
+the first two triples both leave point~1 uncovered. Any two different rows share exactly one point with an open circle in both
+rows, because their triples share exactly one point.}
+\label{fig:construction}
+\end{figure}
+
+Every point has neighbors in both cliques. Since each clique is internally
+connected, the points link the two cliques and the graph is connected.
+
+\newpage
+\section{Why the three conjectures fail}
+
+\subsection*{Which vertices have the most connections?}
+
+Each point is outside four triples. Each of those triples gives four
+neighbors in each clique, so the point has $2\cdot4\cdot4=32$ neighbors.
+A clique vertex has 27 neighbors in its own clique and four among the
+points, giving $27+4=31$. Thus the seven points are exactly the vertices of
+maximum degree. They form an independent set. Counting the edges inside the
+two cliques and the edges from the seven points gives
+$2\cdot(28\cdot27/2)+7\cdot32=980$ edges.
+
+\subsection*{Why does the conjectured bound equal two?}
+
+Remove the seven points. The two cliques remain, with no edges between them.
+An independent selection can contain at most one vertex from each clique.
+It can contain one from each, so the independence number of what remains
+is exactly two. No edges join the maximum-degree vertices, so all three
+conjectures predict that the whole graph can be dominated by an independent
+selection of at most two vertices.
+
+\subsection*{Why are three vertices actually necessary?}
+
+To rule out a selection, it is enough to find one unselected vertex with no
+edge to any selected vertex. Take any independent selection of at most two
+vertices. The empty selection leaves every vertex uncovered. For a nonempty
+selection, there are three cases.
+
+\begin{enumerate}
+\item \textbf{Only points are selected.}
+Whether we select one point or two, there is a point left over. It has no
+edge to any selected point, because there are no edges among points.
+
+\item \textbf{Only clique vertices are selected.}
+Independence allows at most one selection from each clique. If one clique
+has no selected vertex, every vertex there is uncovered. This includes
+the case of a single selected clique vertex. If we select one vertex from
+each clique, their triples share a point, even if the triples are identical.
+That point is adjacent to neither vertex.
+
+\item \textbf{One point and one clique vertex are selected.}
+Look in the other clique. It contains a vertex whose triple includes the
+selected point, because every point occurs in three triples and every triple
+is used in both cliques. That vertex has no edge to the selected point or
+to the selected clique vertex.
+\end{enumerate}
+
+Three vertices suffice. Select a vertex labeled $\{0,1,3\}$ from the first
+clique, a vertex labeled $\{1,2,4\}$ from the second, and point~1. The two
+clique vertices have no edge between them, and neither connects to point~1,
+so the selection is independent. Every unselected vertex in either clique is adjacent to the selected vertex
+in that clique. Point~1 is the only point missed by both clique
+vertices, as shown in Figure~\ref{fig:construction}, and it is already selected.
+
+\[
+\underbrace{2}_{\text{conjectured upper bound}}
+\;<\;
+\underbrace{3}_{\text{minimum required}} .
+\]
+The same graph therefore disproves all three conjectures.
+
+\newpage
+\section{Infinitely many counterexamples}
+
+Replace the four copies of each triple in each clique by $k$ copies, where
+$k$ is any integer at least four. Each clique now has $7k$ vertices. A point
+has $4k$ neighbors in each clique, giving degree $8k$. A clique vertex has
+$7k-1$ neighbors in its own clique and four among the points, giving degree
+$7k+3$. Since $8k>7k+3$, the seven points still have the highest degree.
+
+Both cliques still contain every triple, and every point still connects to
+both cliques. The graph is connected. Removing the seven points again leaves
+two cliques, so the conjectured bound is still two. The same three cases and
+the same three-vertex selection give a minimum of three.
+The graph has $14k+7$ vertices and
+$7k(7k-1)+7\cdot8k=49k(k+1)$ edges. Distinct choices of $k$ give distinct
+vertex counts, so no two of these graphs are isomorphic.
+
+DeLaVi\~na, Pepper and Waller proved their Conjecture~2.4 when the
+maximum-degree vertices are independent and number at most three
+\cite[Theorem~2.5]{DPW2011}. Our graphs have seven maximum-degree vertices. Gebendorfer previously used a projective
+plane in counterexamples to proposed readings of a related conjecture
+\cite{FormalConjectures}.
+
+\section{Formal verification}
+
+An independent computer check confirmed the counts and the minimum for the
+63-vertex graph. We also formally verified this graph and the three
+refutations in Lean~4 \cite{Lean4}, using Mathlib \cite{Mathlib}. Lean checks
+a proof written in a precise mathematical language. It verifies the claimed
+minimum of three and the bound of two for the specified graph. The infinite
+family is established by the mathematical argument above.
+
+The formal proof, graph data and computational checks are available in the
+accompanying repository \textit{[repository URL placeholder]}.
+
+\noindent\textbf{AI disclosure.}
+Generative AI assisted with the discovery of the counterexample,
+mathematical reasoning, formal verification, and manuscript preparation.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}
