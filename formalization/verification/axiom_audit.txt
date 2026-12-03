@@ -31,4 +31,4 @@ Wow422a.side_lt_two: []
 Wow422a.three_le_card_of_isIndependentDominating: [Classical.choice, Quot.sound, propext]
 Wow422a.undominated_spec: [Quot.sound, propext]
 Wow422a.witness_independent_dominating: [Classical.choice, Quot.sound, propext]
-theorems audited: 33; disallowed: 0
+theorems audited: 33; disallowed or missing: 0
